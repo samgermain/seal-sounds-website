@@ -2,7 +2,6 @@ import React,   {useState} from "react";
 import '../styles/layout.scss';
 import '../styles/animation.scss';
 import { Link, graphql } from "gatsby";
-import { GatsbyImage } from "gatsby-plugin-image";
 import {
     EmailForm,
     Navbar,
@@ -89,7 +88,26 @@ const ArtDisplay = ({ img, title, alt, href }) => (
     <div className="art-display mt-5">
         <h2 className='mb-3 text-white'>{title}</h2>
         <a href={href} className="art-display__link">
-            <GatsbyImage image={img} alt={alt} style={{width: "100%", maxWidth: "800px"}} />
+            <picture>
+                {img.images.sources.map((source) => (
+                    <source
+                        key={source.type}
+                        type={source.type}
+                        srcSet={source.srcSet}
+                        sizes={source.sizes}
+                    />
+                ))}
+                <img
+                    src={img.images.fallback.src}
+                    srcSet={img.images.fallback.srcSet}
+                    sizes={img.images.fallback.sizes}
+                    width={img.width}
+                    height={img.height}
+                    alt={alt}
+                    loading="eager"
+                    style={{width: "100%", maxWidth: "800px", height: "auto"}}
+                />
+            </picture>
         </a>
         <a href={href} style={{fontSize: "2rem"}} className="d-block text-center mt-3">Buy on Etsy</a>
     </div>
@@ -137,8 +155,10 @@ const IndexPage = ({data}) => {
             <div>
                 <Navbar />
                 <div className="d-flex flex-column mt-5">
-                    <h1 className="mx-auto text-white text-center my-3">Select Your Seal Type</h1>
-                    <div id="sealSounds"
+                    <h1 id="sealSounds"
+                        className="mx-auto text-white text-center mb-3"
+                    >Select Your Seal Type</h1>
+                    <div 
                         className="seal-type-selector d-flex justify-content-between align-items-center w-100 px-5"
                         style={{height: "100px"}} 
                     >

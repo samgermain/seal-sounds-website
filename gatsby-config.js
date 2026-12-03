@@ -7,6 +7,16 @@ module.exports = {
     plugins: [
         `gatsby-plugin-react-helmet`,
         {
+            resolve: `gatsby-plugin-google-gtag`,
+            options: {
+                trackingIds: [`G-EDYXS5G3K3`],
+                pluginConfig: {
+                    head: true,
+                    respectDNT: true,
+                },
+            },
+        },
+        {
             resolve: `gatsby-source-filesystem`,
             options: {
                 name: `images`,
@@ -42,8 +52,9 @@ module.exports = {
                 // printRejected: true, // Print removed selectors and processed file names
                 // purgeOnly: ['src/styles', 'src/components','node_modules/'],
                 ignore: ['node_modules/@fortawesome'],
-                whitelist: [],
-                whitelistPatterns: []
+                purgeCSSOptions: {
+                    safelist: [/^navbar/, /^collapse/, /^collapsing$/, /^show$/],
+                },
             }
         },
     ],
