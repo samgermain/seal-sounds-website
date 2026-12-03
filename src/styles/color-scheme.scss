@@ -1,0 +1,20 @@
+$primary: #00E9FF;
+$secondary:  #be7bd7;
+$light: #F5E6CC;
+$dark: #212529;
+$info: #ffc8ad;
+$success: #198754;
+$danger: #dc3545;
+$warning: #fbd846;
+$link-color: #007bff;
+
+$theme-colors: (
+    "primary": $primary,
+    "secondary": $secondary,
+    "success": $success,
+    "info": $info,
+    "warning": $warning,
+    "danger": $danger,
+    "light": $light,
+    "dark": $dark
+);

@@ -1,18 +1,26 @@
+import React from 'react';
+
 import {
     faFacebook,
     // faTwitter,
     faTiktok,
     faInstagram,
+    faEtsy,
     // faLinkedin,
     // faGooglePlay,
     // faAppStore
 } from '@fortawesome/free-brands-svg-icons';
 import { FontAwesomeIcon,  } from '@fortawesome/react-fontawesome'
-import React from 'react';
 
 export const FBLink = () => (
-    <a href="https://www.facebook.com/samwhow.art">
-        <FontAwesomeIcon size="2x" icon={faFacebook} />
+    <a style={{color: "#4267B2"}} href="https://www.facebook.com/samwhow.art">
+        <FontAwesomeIcon size="3x" icon={faFacebook} />
+    </a>
+);
+
+export const EtsyLink = () => (
+    <a style={{color: "#F56400"}} href="https://www.etsy.com/shop/samwhow">
+        <FontAwesomeIcon size="3x" icon={faEtsy} />
     </a>
 );
 
@@ -24,19 +32,19 @@ export const FBLink = () => (
 
 // export const TikTokLink = () => (
 //     <a href="https://www.tiktok.com/@samwhow" >
-//         <FontAwesomeIcon size="2x" icon={faTiktok} />
+//         <FontAwesomeIcon size="3x" icon={faTiktok} />
 //     </a>
 // );
 
 export const InstagramLink = () => (
-    <a href="https://www.instagram.com/samwhow/" >
-        <FontAwesomeIcon size="2x" icon={faInstagram} />
+    <a style={{color: "#E1306C"}} href="https://www.instagram.com/samwhow/" >
+        <FontAwesomeIcon size="3x" icon={faInstagram} />
     </a>
 );
 
 // export const LinkedInLink = () => (
 //     <a href="https://www.linkedin.com/company/sealsoundsapp" >
-//         <FontAwesomeIcon size="2x" icon={faLinkedin} />
+//         <FontAwesomeIcon size="3x" icon={faLinkedin} />
 //     </a>
 // );
 
@@ -46,7 +54,7 @@ export const InstagramLink = () => (
 //         id="app-store-link" 
 //         disabled={true}
 //     >
-//         <FontAwesomeIcon size="2x" icon={faAppStore} />
+//         <FontAwesomeIcon size="3x" icon={faAppStore} />
 //         <span className="link-text">App Store</span>
 //         <span>Currently Unavailable</span>
 //     </a>
@@ -58,7 +66,7 @@ export const InstagramLink = () => (
 //         id="google-play-link"
 //         disabled={true}
 //     >
-//         <FontAwesomeIcon size="2x" icon={faGooglePlay} />
+//         <FontAwesomeIcon size="3x" icon={faGooglePlay} />
 //         <span className="link-text">Google Play</span>
 //         <span>Currently Unavailable</span>
 //     </a>

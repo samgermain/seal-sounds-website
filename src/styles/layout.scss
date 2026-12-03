@@ -1,9 +1,28 @@
+@import './color-scheme.scss';
 @import '../../node_modules/bootstrap/scss/bootstrap.scss';
 
 body{
     overflow-x: hidden;
     margin: 0;
     overscroll-behavior: none;
+}
+
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.art-display {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 800px;
+    padding: 0 1rem;
+    text-align: center;
+}
+
+.art-display__link {
+    display: block;
+    width: 100%;
 }
 
 @debug 'test';
@@ -129,7 +148,29 @@ body{
 }
 
 @media (max-width: 570px) {
+    .seal-type-selector {
+        justify-content: space-between !important;
+        padding-right: 0.75rem !important;
+        padding-left: 0.75rem !important;
+    }
+
+    .seal-type-button,
+    .divider {
+        font-size: 1.75em;
+    }
+
     .soundboard {
         grid-template-columns: repeat(1, auto);
     }
 }
+
+h1 {
+    font-size: 3rem;
+}
+
+@media (min-width: 780px) {
+    h1 {
+        font-size: 4rem;
+    }
+}
+

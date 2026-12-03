@@ -1,18 +1,25 @@
-import React, {useState} from "react";
+import React,   {useState} from "react";
 import '../styles/layout.scss';
 import '../styles/animation.scss';
 import { Link, graphql } from "gatsby";
-
-import {EmailForm, Seo, Seal2Animation, Seal1Animation, Soundboard, soundFiles} from '../components'
-import SpaceVideo from "../components/SpaceVideo";
-import { InstagramLink, FBLink, GooglePlayLink, AppStoreLink } from "../components/externalLinks";
+import { GatsbyImage } from "gatsby-plugin-image";
+import {
+    EmailForm,
+    Navbar,
+    Seo, 
+    Seal2Animation, 
+    Seal1Animation, 
+    Soundboard, 
+    soundFiles
+} from '../components'
+// import SpaceVideo from "../components/SpaceVideo";
+import { InstagramLink, FBLink, GooglePlayLink, AppStoreLink, EtsyLink } from "../components/externalLinks";
 
 const styles = {
     bottom:{
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        position:"absolute",
         bottom: 0,
         color: "white"
     },
@@ -41,6 +48,7 @@ const SocialLinks = ({className, ...props}) => (
             >
                 <InstagramLink />
                 <FBLink />
+                <EtsyLink />
                 {/* <TikTokLink /> */}
             </div>               
         </div>
@@ -77,21 +85,41 @@ const EmailPrivacyPolicy = () => (
 //     }
 // }
 
+const ArtDisplay = ({ img, title, alt, href }) => (
+    <div className="art-display mt-5">
+        <h2 className='mb-3 text-white'>{title}</h2>
+        <a href={href} className="art-display__link">
+            <GatsbyImage image={img} alt={alt} style={{width: "100%", maxWidth: "800px"}} />
+        </a>
+        <a href={href} style={{fontSize: "2rem"}} className="d-block text-center mt-3">Buy on Etsy</a>
+    </div>
+);
+
 const IndexPage = ({data}) => {
 
-    // const {
-    //     sealIcon:{
-    //         childImageSharp:{
-    //             fluid: sealImageProps
-    //         }
-    //     }
-    // } = data;
+    const {
+        // sealIcon: {
+        //     childImageSharp: {
+        //         gatsbyImageData: sealImageProps
+        //     }
+        // },
+        derpySealPrint: {
+            childImageSharp: {
+                gatsbyImageData: derpySealPrintProps
+            }
+        },
+        sealKeychains: {
+            childImageSharp: {
+                gatsbyImageData: sealKeychainsProps
+            }
+        }
+    } = data;
 
     const [ sealType, setSealType ] = useState('Weddell');
 
     const SealTypeButton = ({name}) => (
         <button
-            className={`seal-type-button rounded px-4 ${sealType === name ? 'active' : ''}`}
+            className={`seal-type-button rounded px-1 px-sm-4 ${sealType === name ? 'active' : ''}`}
             onClick={() => setSealType(name)}
         >
             {name}
@@ -107,8 +135,13 @@ const IndexPage = ({data}) => {
                 url="https://sealsounds.site"
             />
             <div>
-                <div className="d-flex flex-column">
-                    <div style={{height: "100px"}} className="d-flex justify-content-between align-items-center w-100 px-5">
+                <Navbar />
+                <div className="d-flex flex-column mt-5">
+                    <h1 className="mx-auto text-white text-center my-3">Select Your Seal Type</h1>
+                    <div id="sealSounds"
+                        className="seal-type-selector d-flex justify-content-between align-items-center w-100 px-5"
+                        style={{height: "100px"}} 
+                    >
                         <SealTypeButton name="Grey"></SealTypeButton>
                         <span className="divider">|</span>
                         <SealTypeButton name="Weddell"></SealTypeButton>
@@ -116,7 +149,7 @@ const IndexPage = ({data}) => {
                         <SealTypeButton name="Harp"></SealTypeButton>
                     </div>
                     <Soundboard sounds={soundFiles[sealType]}></Soundboard>
-                    <div className="position-relative">
+                    <div id="sealAnimations" className="position-relative">
                         {/* <SpaceVideo /> */}
                         <div className="d-flex justify-content-around flex-column flex-md-row w-100">
                             {/* <div id="text" className="mt-2">
@@ -126,18 +159,33 @@ const IndexPage = ({data}) => {
                             <div className="w-50 d-flex justify-content-center align-items-center mx-auto my-5">
                                 <Seal2Animation />
                             </div>
-                            <div id="spinning-circle" className="w-50 my-5">
-                                <div id="inner-circle" className="mx-auto d-flex justify-content-center">
-                                    <Seal1Animation />
+                            <div className="w-50 my-5 d-flex justify-content-center align-items-center mx-auto">
+                                <div id="spinning-circle" className="col-9">
+                                    <div id="inner-circle" className="mx-auto d-flex justify-content-center">
+                                        <Seal1Animation />
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div className="my-5">
-                            <SocialLinks    />
-                        </div>
-                        <div style={{height: "100px"}}></div>
                     </div>
-                    <div style={{height: "100px"}}></div>
+                    <div id="sealArt" className="my-5">
+                        <h1 className="text-center text-white mt-5 h1">Seal Art</h1>
+                        <div className="d-flex justify-content-around align-items-center flex-column flex-lg-row">
+                            <ArtDisplay 
+                                img={derpySealPrintProps} 
+                                title="Derpy Seal Print" 
+                                alt="Derpy Seal Print" 
+                                href="https://www.etsy.com/ca/listing/4618406448/derpy-seal-print" 
+                            />
+                            <ArtDisplay 
+                                img={sealKeychainsProps} 
+                                title="Seal Keychains (Bottle Opener on Back)" 
+                                alt="Seal Keychains" 
+                                href="https://www.etsy.com/ca/listing/4582757473/bottle-opener-keychains?variation0=7233589076" 
+                            />
+                        </div>
+                    </div>
+                    <SocialLinks className="my-5" />
                     {/* <div id="cover">LOADING</div> */}
                 </div>
             </div>
@@ -151,11 +199,18 @@ export const query = graphql`
     query MyQuery {
         sealIcon: file(name: {eq: "seal-with-whiskers"}) {
             childImageSharp {
-                fluid(maxWidth: 1200) {
-                    ...GatsbyImageSharpFluid_withWebp_noBase64
-                }
+                gatsbyImageData(width: 1200)
+            }
+        }
+        derpySealPrint: file(name: {eq: "derpy-seal-print"}) {
+            childImageSharp {
+                gatsbyImageData(width: 800)
+            }
+        }
+        sealKeychains: file(name: {eq: "seal-keychain-bottle-openers"}) {
+            childImageSharp {
+                gatsbyImageData(width: 800)
             }
         }
     }  
 `;
-
