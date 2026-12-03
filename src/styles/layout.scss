@@ -7,6 +7,12 @@ body{
     overscroll-behavior: none;
 }
 
+.site-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
 
 .cursor-pointer {
     cursor: pointer;
@@ -173,4 +179,3 @@ h1 {
         font-size: 4rem;
     }
 }
-

@@ -154,9 +154,9 @@ const IndexPage = ({data}) => {
             />
             <div>
                 <Navbar />
-                <div className="d-flex flex-column mt-5">
-                    <h1 id="sealSounds"
-                        className="mx-auto text-white text-center mb-3"
+                <div id="sealSounds" style={{height: "3rem"}}></div>
+                <div  className="d-flex flex-column">
+                    <h1 className="mx-auto text-white text-center mb-3"
                     >Select Your Seal Type</h1>
                     <div 
                         className="seal-type-selector d-flex justify-content-between align-items-center w-100 px-5"

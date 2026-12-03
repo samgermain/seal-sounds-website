@@ -3,11 +3,12 @@ import { Navbar, Nav } from "react-bootstrap";
 import ScrollLink from "./ScrollLink";
 
 
-const SLink = ({ id, text }) => (
+const SLink = ({ id, text, onClick }) => (
   <ScrollLink 
     className="nav-link" 
     id={id}
     style={{ fontSize: "1.5rem" }}
+    onClick={onClick}
   >
     {text}
   </ScrollLink>
@@ -27,14 +28,39 @@ const NavB = () => {
         setExpanded(false);
       }
     };
-    const closeOnScroll = () => setExpanded(false);
+    let touchStartY = null;
+    const closeOnWheel = (event) => {
+      if (event.deltaX !== 0 || event.deltaY !== 0) {
+        setExpanded(false);
+      }
+    };
+    const rememberTouchStart = (event) => {
+      touchStartY = event.touches[0]?.clientY ?? null;
+    };
+    const closeOnTouchScroll = (event) => {
+      const currentY = event.touches[0]?.clientY;
+      if (touchStartY !== null && currentY !== undefined && Math.abs(currentY - touchStartY) > 10) {
+        setExpanded(false);
+      }
+    };
+    const closeOnKeyScroll = (event) => {
+      if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(event.key)) {
+        setExpanded(false);
+      }
+    };
 
     document.addEventListener("pointerdown", closeOnOutsideClick);
-    window.addEventListener("scroll", closeOnScroll, true);
+    window.addEventListener("wheel", closeOnWheel, { passive: true });
+    window.addEventListener("touchstart", rememberTouchStart, { passive: true });
+    window.addEventListener("touchmove", closeOnTouchScroll, { passive: true });
+    window.addEventListener("keydown", closeOnKeyScroll);
 
     return () => {
       document.removeEventListener("pointerdown", closeOnOutsideClick);
-      window.removeEventListener("scroll", closeOnScroll, true);
+      window.removeEventListener("wheel", closeOnWheel);
+      window.removeEventListener("touchstart", rememberTouchStart);
+      window.removeEventListener("touchmove", closeOnTouchScroll);
+      window.removeEventListener("keydown", closeOnKeyScroll);
     };
   }, [expanded]);
 
@@ -43,8 +69,7 @@ const NavB = () => {
       <Navbar
         ref={navbarRef}
         style={{ paddingLeft: "1em", paddingRight: "1em" }}
-        className="bg-primary text-white navShadow pe-5"
-        fixed="top"
+        className="site-navbar bg-primary text-white navShadow pe-5"
         expand="lg"
         expanded={expanded}
         onToggle={setExpanded}
@@ -52,13 +77,12 @@ const NavB = () => {
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="w-100 justify-content-end" activeKey="">
-            <SLink id="sealSounds" text="Seal Sounds" />
-            <SLink id="sealAnimations" text="Seal Animations" />
-            <SLink id="sealArt" text="Seal Art" />
+            <SLink id="sealSounds" text="Seal Sounds" onClick={() => setExpanded(false)} />
+            <SLink id="sealAnimations" text="Seal Animations" onClick={() => setExpanded(false)} />
+            <SLink id="sealArt" text="Seal Art" onClick={() => setExpanded(false)} />
           </Nav>
         </Navbar.Collapse>
       </Navbar>
-      <div style={{ height: "56px" }}></div>
     </React.Fragment>
   );
 };
