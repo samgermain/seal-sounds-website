@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Navbar, Nav } from "react-bootstrap";
+import { GatsbyImage, getImage } from "gatsby-plugin-image";
+import { graphql, useStaticQuery } from "gatsby";
 import ScrollLink from "./ScrollLink";
 
 
@@ -17,6 +19,15 @@ const SLink = ({ id, text, onClick }) => (
 const NavB = () => {
   const [expanded, setExpanded] = useState(false);
   const navbarRef = useRef(null);
+  const data = useStaticQuery(graphql`
+    query NavbarSealImage {
+      floatingSeal: file(relativePath: { eq: "floating-seal.png" }) {
+        childImageSharp {
+          gatsbyImageData(height: 60, layout: FIXED)
+        }
+      }
+    }
+  `);
 
   useEffect(() => {
     if (!expanded) {
@@ -74,6 +85,13 @@ const NavB = () => {
         expanded={expanded}
         onToggle={setExpanded}
       >
+        <Navbar.Brand href="/" className="p-0 ml-5">
+          <GatsbyImage
+            image={getImage(data.floatingSeal)}
+            alt="Seal Sounds"
+            className="d-block"
+          />
+        </Navbar.Brand>
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="w-100 justify-content-end" activeKey="">
