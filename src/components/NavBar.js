@@ -90,6 +90,7 @@ const NavB = () => {
             image={getImage(data.floatingSeal)}
             alt="Seal Sounds"
             className="d-block"
+            loading="eager"
           />
         </Navbar.Brand>
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
