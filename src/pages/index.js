@@ -9,6 +9,7 @@ import {
     Seal2Animation, 
     Seal1Animation, 
     Soundboard, 
+    Shares,
     soundFiles
 } from '../components'
 // import SpaceVideo from "../components/SpaceVideo";
@@ -156,15 +157,16 @@ const IndexPage = ({data}) => {
         <div style={{backgroundColor: "black"}}>
             <Seo 
                 title="Seal Sounds"
-                desc="Seal Sounds, a website that lets you hear seal voices!"
+                desc="This website has sounds for Weddell seals, Harp Seals, and Grey Seals. They're pretty funny"
                 image={`https://sealsounds.site${derpySealSocialURL}`}
                 url="https://sealsounds.site"
             />
             <div>
                 <Navbar />
+                <Shares />
                 <div id="sealSounds" style={{height: "3rem"}}></div>
                 <div  className="d-flex flex-column">
-                    <h1 className="mx-auto text-white text-center mb-3">
+                    <h1 className="seal-type-heading mx-auto text-white text-center mb-3">
                         Select Your Seal Type
                     </h1>
                     <div 
@@ -188,7 +190,7 @@ const IndexPage = ({data}) => {
                             <div className="w-50 d-flex justify-content-center align-items-center mx-auto my-5">
                                 <Seal2Animation />
                             </div>
-                            <div className="w-50 my-5 d-flex justify-content-center align-items-center mx-auto">
+                            <div className="seal-animation-stage w-50 my-lg-5 d-flex justify-content-center align-items-center mx-auto">
                                 <div id="spinning-circle" className="col-9">
                                     <div id="inner-circle" className="mx-auto d-flex justify-content-center">
                                         <Seal1Animation />
@@ -197,7 +199,7 @@ const IndexPage = ({data}) => {
                             </div>
                         </div>
                     </div>
-                    <div id="sealArt" className="my-5">
+                    <div id="sealArt" className="share-safe-art mb-5">
                         <h1 className="text-center text-white mt-5 h1">Seal Art</h1>
                         <div className="d-flex justify-content-around align-items-center flex-column flex-lg-row">
                             <ArtDisplay 

@@ -1,12 +1,29 @@
 #spinning-circle {
     margin: auto;
-    animation: spinning-circle linear 7s infinite;
-    
+    animation: seal-float 4s ease-in-out infinite;
+    animation-delay: -3s;
+    overflow: visible;
+}
+
+@keyframes seal-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(20px);
+    }
+}
+
+.seal-animation-stage {
+    height: 400px;
+    flex-shrink: 0;
     overflow: visible;
 }
 
 #inner-circle {
-    animation: heartbeat 0.56603773584s infinite;
+    // animation: heartbeat 0.56603773584s infinite;
     // width: 50vh;
     // height: 50vh;
     
@@ -38,17 +55,6 @@
     
     100% {
         transform: scale(1);
-    }
-}
-
-@keyframes spinning-circle {
-    0% {
-        -webkit-transform: rotate(0deg);
-        transform: rotate(0deg);
-    }
-    100% {
-        -webkit-transform: rotate(360deg);
-        transform: rotate(360deg);
     }
 }
 
@@ -106,25 +112,7 @@
   }
 }
 
-@-webkit-keyframes bounce {
-    0% { transform: translateY(-5px)  }
-    50% { transform: translateY(10px) }
-    100% { transform: translateY(-5px) }
-}
-
-@keyframes bounce {
-    0% { transform: translateY(-5px)  }
-    50% { transform: translateY(10px) }
-    100% { transform: translateY(-5px) }
-}
-
 #seal {
-    -webkit-animation: bounce 4s infinite ease-in-out;
-    -o-animation: bounce 4s infinite ease-in-out;
-    -ms-animation: bounce 4s infinite ease-in-out; 
-    -moz-animation: bounce 4s infinite ease-in-out; 
-    animation: bounce 4s infinite ease-in-out;
-    animation-delay: 0.5s;
     overflow: visible;
     max-width: 35vw;
 }

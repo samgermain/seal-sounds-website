@@ -13,6 +13,109 @@ body{
     z-index: 1030;
 }
 
+.share-safe-art {
+    box-sizing: border-box;
+    padding-left: 2.1rem;
+    padding-right: 2.1rem;
+}
+
+.share-sidebar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 1020;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 0.5rem 0;
+    border: 1px solid rgb(255 255 255 / 20%);
+    border-radius: 0.75rem;
+    background: rgb(0 0 0 / 80%);
+    box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 35%);
+}
+
+.share-sidebar__heading {
+    margin: 0 0 0.25rem;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.share-sidebar__heading-mobile {
+    display: none;
+}
+
+.share-sidebar__heading-mobile svg {
+    display: block;
+}
+
+.share-sidebar__link {
+    display: flex;
+    width: 2.75rem;
+    height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    color: var(--share-brand-color, white);
+    font-size: 1.25rem;
+    text-decoration: none;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.share-sidebar__link--desktop {
+    display: none;
+}
+
+.share-sidebar__link:hover,
+.share-sidebar__link:focus-visible {
+    background: rgb(255 255 255 / 15%);
+}
+
+.share-sidebar__text-icon {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+@media (min-width: 1025px) {
+    .share-sidebar {
+        top: 50%;
+        bottom: auto;
+        transform: translateY(-50%);
+    }
+
+    .share-sidebar__link--desktop {
+        display: flex;
+    }
+}
+
+@media (max-width: 640px) {
+    .share-sidebar {
+        left: 0;
+        margin-left: 0;
+        margin-right: 0;
+        padding: 0.3rem 0;
+        border-left: 0;
+        border-radius: 0 0.75rem 0.75rem 0;
+    }
+
+    .share-sidebar__heading {
+        margin-bottom: 0.25rem;
+    }
+
+    .share-sidebar__heading-full {
+        display: none;
+    }
+
+    .share-sidebar__heading-mobile {
+        display: inline;
+    }
+}
+
 
 .cursor-pointer {
     cursor: pointer;
@@ -128,6 +231,12 @@ body{
     color: white;
 }
 
+.seal-type-selector {
+    width: 90% !important;
+    margin-right: auto;
+    margin-left: auto;
+}
+
 .soundboard {
     display: grid;
     grid-template-columns: repeat(3, auto);
@@ -177,5 +286,11 @@ h1 {
 @media (min-width: 780px) {
     h1 {
         font-size: 4rem;
+    }
+}
+
+@media (max-width: 449px) {
+    .seal-type-heading {
+        font-size: 2rem;
     }
 }
