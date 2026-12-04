@@ -23,7 +23,7 @@ const NavB = () => {
     query NavbarSealImage {
       floatingSeal: file(relativePath: { eq: "floating-seal.png" }) {
         childImageSharp {
-          gatsbyImageData(height: 60, layout: FIXED)
+          gatsbyImageData(height: 55, layout: FIXED)
         }
       }
     }
@@ -80,12 +80,12 @@ const NavB = () => {
       <Navbar
         ref={navbarRef}
         style={{ paddingLeft: "1em", paddingRight: "1em" }}
-        className="site-navbar bg-primary text-white navShadow pe-5"
+        className="site-navbar bg-primary text-white navShadow pe-5 py-2"
         expand="lg"
         expanded={expanded}
         onToggle={setExpanded}
       >
-        <Navbar.Brand href="/" className="p-0 ml-5">
+        <Navbar.Brand href="/" className="p-0 ms-3">
           <GatsbyImage
             image={getImage(data.floatingSeal)}
             alt="Seal Sounds"
