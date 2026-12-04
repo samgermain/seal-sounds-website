@@ -84,8 +84,8 @@ const EmailPrivacyPolicy = () => (
 //     }
 // }
 
-const ArtDisplay = ({ img, title, alt, href }) => (
-    <div className="art-display mt-5">
+const ArtDisplay = ({ img, title, alt, href, className="", ...props }) => (
+    <div className={`art-display mt-5 ${className}`} {...props}>
         <h2 className='mb-3 text-white'>{title}</h2>
         <a href={href} className="art-display__link">
             <picture>
@@ -133,6 +133,11 @@ const IndexPage = ({data}) => {
             childImageSharp: {
                 gatsbyImageData: sealKeychainsProps
             }
+        },
+        sealMirrors: {
+            childImageSharp: {
+                gatsbyImageData: sealMirrorsProps
+            }
         }
     } = data;
 
@@ -159,8 +164,9 @@ const IndexPage = ({data}) => {
                 <Navbar />
                 <div id="sealSounds" style={{height: "3rem"}}></div>
                 <div  className="d-flex flex-column">
-                    <h1 className="mx-auto text-white text-center mb-3"
-                    >Select Your Seal Type</h1>
+                    <h1 className="mx-auto text-white text-center mb-3">
+                        Select Your Seal Type
+                    </h1>
                     <div 
                         className="seal-type-selector d-flex justify-content-between align-items-center w-100 px-5"
                         style={{height: "100px"}} 
@@ -200,15 +206,30 @@ const IndexPage = ({data}) => {
                                 alt="Derpy Seal Print" 
                                 href="https://www.etsy.com/ca/listing/4618406448/derpy-seal-print" 
                             />
-                            <ArtDisplay 
-                                img={sealKeychainsProps} 
-                                title="Seal Keychains (Bottle Opener on Back)" 
-                                alt="Seal Keychains" 
-                                href="https://www.etsy.com/ca/listing/4582757473/bottle-opener-keychains?variation0=7233589076" 
-                            />
+                            <div className="h-100 d-flex flex-column justify-content-around align-items-center">
+                                <ArtDisplay 
+                                    img={sealKeychainsProps} 
+                                    title="Seal Keychains (Bottle Opener on Back)" 
+                                    alt="Seal Keychains"
+                                    className="my-5"
+                                    href="https://www.etsy.com/ca/listing/4582757473/bottle-opener-keychains?variation0=7233589076" 
+                                />
+                                <ArtDisplay 
+                                    img={sealMirrorsProps} 
+                                    title="Seal Art Pocket Mirrors" 
+                                    alt="Seal Art Pocket Mirrors" 
+                                    className="my-5"
+                                    href="https://www.etsy.com/ca/listing/4593558040/art-mirrors-pocket?variation0=7262345086" 
+                                />
+                            </div>
+                            
                         </div>
+                        
                     </div>
-                    <SocialLinks className="my-5" />
+                    <SocialLinks className="mb-5" />
+                    <h1 className="text-white mx-auto mb-5">
+                        EGG!
+                    </h1>
                     {/* <div id="cover">LOADING</div> */}
                 </div>
             </div>
@@ -234,6 +255,11 @@ export const query = graphql`
             }
         }
         sealKeychains: file(name: {eq: "seal-keychain-bottle-openers"}) {
+            childImageSharp {
+                gatsbyImageData(width: 800)
+            }
+        }
+        sealMirrors: file(name: {eq: "seal-art-pocket-mirrors"}) {
             childImageSharp {
                 gatsbyImageData(width: 800)
             }
