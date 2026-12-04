@@ -116,6 +116,9 @@ const ArtDisplay = ({ img, title, alt, href }) => (
 const IndexPage = ({data}) => {
 
     const {
+        derpySealSocial: {
+            publicURL: derpySealSocialURL
+        },
         // sealIcon: {
         //     childImageSharp: {
         //         gatsbyImageData: sealImageProps
@@ -149,7 +152,7 @@ const IndexPage = ({data}) => {
             <Seo 
                 title="Seal Sounds"
                 desc="Seal Sounds, a website that lets you hear seal voices!"
-                image="https://sealsounds.site/static/95dc766cf62d4841a4f3b5f9099150a4/f3583/seal-with-whiskers.png"
+                image={`https://sealsounds.site${derpySealSocialURL}`}
                 url="https://sealsounds.site"
             />
             <div>
@@ -217,6 +220,9 @@ export default IndexPage;
 
 export const query = graphql`
     query MyQuery {
+        derpySealSocial: file(name: {eq: "derpy-seal"}) {
+            publicURL
+        }
         sealIcon: file(name: {eq: "seal-with-whiskers"}) {
             childImageSharp {
                 gatsbyImageData(width: 1200)
