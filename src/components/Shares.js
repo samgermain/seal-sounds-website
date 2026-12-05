@@ -47,21 +47,18 @@ const Shares = () => {
         icon: faBluesky,
         brandColor: "#0085FF",
         href: `https://bsky.app/intent/compose?text=${message}`,
-        desktopOnly: true,
       },
       {
         label: "Share on X",
         icon: faXTwitter,
         brandColor: "#ffffff",
         href: `https://twitter.com/intent/tweet?text=${message}`,
-        desktopOnly: true,
       },
       {
         label: "Share on Pinterest",
         icon: faPinterestP,
         brandColor: "#E60023",
         href: `https://pinterest.com/pin/create/button/?url=${encodedUrl}&description=${message}`,
-        desktopOnly: true,
       },
       {
         label: "Share on Telegram",

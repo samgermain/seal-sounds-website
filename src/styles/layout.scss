@@ -60,13 +60,13 @@ body{
     flex-direction: column;
     align-items: center;
     gap: 0.25rem;
-    width: fit-content;
+    width: min(800px, calc(100% - 1rem));
     margin: 0 auto 2rem;
     padding: 0.35rem 0.5rem;
     border: 0;
-    border-radius: 0.75rem 0.75rem 0 0;
-    background: rgb(0 0 0 / 80%);
-    box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 35%);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
 }
 
 .share-sidebar__heading {
@@ -131,6 +131,18 @@ body{
     }
 }
 
+@media (max-width: 831px) {
+    .share-sidebar__link {
+        width: 3.25rem;
+        height: 3.25rem;
+        font-size: 1.5rem;
+    }
+
+    .share-sidebar__text-icon {
+        font-size: 0.875rem;
+    }
+}
+
 @media (max-width: 640px) {
     .social-sidebar {
         top: auto;
@@ -145,6 +157,7 @@ body{
 
     .share-sidebar {
         max-width: calc(100vw - 1rem);
+        margin: 0 auto 2rem;
         overflow-x: auto;
         border-radius: 0.75rem 0.75rem 0 0;
         padding: 0.3rem;
@@ -305,8 +318,6 @@ body{
     display: grid;
     grid-template-columns: repeat(3, auto);
     width: 100%;
-    // max-width: calc(100% - 40px);
-    // margin-inline: auto;
     justify-items: center;
     align-items: center;
     row-gap: 20px;
