@@ -31,9 +31,7 @@ const styles = {
         padding: 100,
         marginTop: -80
     },
-    icons: {
-        width: 250,
-    },
+    
     title: {
         fontSize: 50
     }
@@ -51,7 +49,7 @@ const SocialLinks = ({className, ...props}) => (
             </p>
             <div 
                 style={styles.icons} 
-                className="d-flex justify-content-between align-items-center mb-3"
+                className="d-flex flex-column justify-content-between align-items-center mb-3"
             >
                 <InstagramLink />
                 <FBLink />
