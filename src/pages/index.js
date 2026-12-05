@@ -47,7 +47,7 @@ const SocialLinks = ({className, ...props}) => (
                 <br />
                 the
                 <br />
-                artist
+                Artist
             </p>
             <div 
                 style={styles.icons} 

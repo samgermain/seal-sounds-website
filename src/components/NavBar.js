@@ -97,8 +97,8 @@ const NavB = () => {
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="w-100 justify-content-end" activeKey="">
             <SLink id="sealSounds" text="Seal Sounds" onClick={() => setExpanded(false)} />
-            <SLink id="sealAnimations" text="Seal Animations" onClick={() => setExpanded(false)} />
             <SLink id="sealArt" text="Seal Art" onClick={() => setExpanded(false)} />
+            <SLink id="sealAnimations" text="Seal Animations" onClick={() => setExpanded(false)} />
           </Nav>
         </Navbar.Collapse>
       </Navbar>
