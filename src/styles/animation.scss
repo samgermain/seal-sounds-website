@@ -5,6 +5,13 @@
     overflow: visible;
 }
 
+@media (min-width: 1600px) {
+    .seal-animation-stage {
+        position: relative;
+        top: -100px;
+    }
+}
+
 @keyframes seal-float {
     0%,
     100% {

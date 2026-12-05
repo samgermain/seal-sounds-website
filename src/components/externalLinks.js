@@ -13,14 +13,14 @@ import {
 import { FontAwesomeIcon,  } from '@fortawesome/react-fontawesome'
 
 export const FBLink = () => (
-    <a style={{color: "#4267B2"}} href="https://www.facebook.com/samwhow.art">
-        <FontAwesomeIcon size="3x" icon={faFacebook} />
+    <a className="my-1" style={{color: "#4267B2"}} href="https://www.facebook.com/samwhow.art">
+        <FontAwesomeIcon size="2x" icon={faFacebook} />
     </a>
 );
 
 export const EtsyLink = () => (
-    <a style={{color: "#F56400"}} href="https://www.etsy.com/shop/samwhow">
-        <FontAwesomeIcon size="3x" icon={faEtsy} />
+    <a className="my-1" style={{color: "#F56400"}} href="https://www.etsy.com/shop/samwhow">
+        <FontAwesomeIcon size="2x" icon={faEtsy} />
     </a>
 );
 
@@ -37,8 +37,8 @@ export const EtsyLink = () => (
 // );
 
 export const InstagramLink = () => (
-    <a style={{color: "#E1306C"}} href="https://www.instagram.com/samwhow/" >
-        <FontAwesomeIcon size="3x" icon={faInstagram} />
+    <a className="my-1" style={{color: "#E1306C"}} href="https://www.instagram.com/samwhow/" >
+        <FontAwesomeIcon size="2x" icon={faInstagram} />
     </a>
 );
 

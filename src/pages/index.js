@@ -41,7 +41,14 @@ const styles = {
 
 const SocialLinks = ({className, ...props}) => (
     <div className={`w-100 d-flex align-items-center justify-content-center ${className}`} {...props}>
-        <div style={styles.bottom}>
+        <div style={styles.bottom} className="px-1">
+            <p className="social-sidebar__heading my-1">
+                Follow
+                <br />
+                the
+                <br />
+                artist
+            </p>
             <div 
                 style={styles.icons} 
                 className="d-flex justify-content-between align-items-center mb-3"
@@ -163,7 +170,7 @@ const IndexPage = ({data}) => {
             />
             <div>
                 <Navbar />
-                <Shares />
+                <SocialLinks className="social-sidebar" />
                 <div id="sealSounds" style={{height: "3rem"}}></div>
                 <div  className="d-flex flex-column">
                     <h1 className="seal-type-heading mx-auto text-white text-center mb-3">
@@ -180,27 +187,10 @@ const IndexPage = ({data}) => {
                         <SealTypeButton name="Harp"></SealTypeButton>
                     </div>
                     <Soundboard sounds={soundFiles[sealType]}></Soundboard>
-                    <div id="sealAnimations" className="position-relative">
-                        {/* <SpaceVideo /> */}
-                        <div className="d-flex justify-content-around flex-column flex-md-row w-100">
-                            {/* <div id="text" className="mt-2">
-                                <App />
-                                <EmailPrivacyPolicy />
-                            </div> */}
-                            <div className="w-50 d-flex justify-content-center align-items-center mx-auto my-5">
-                                <Seal2Animation />
-                            </div>
-                            <div className="seal-animation-stage w-50 my-lg-5 d-flex justify-content-center align-items-center mx-auto">
-                                <div id="spinning-circle" className="col-9">
-                                    <div id="inner-circle" className="mx-auto d-flex justify-content-center">
-                                        <Seal1Animation />
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <Shares />
+                    
                     <div id="sealArt" className="share-safe-art mb-5">
-                        <h1 className="text-center text-white mt-5 h1">Seal Art</h1>
+                        <h1 className="text-center text-white h1">Seal Art</h1>
                         <div className="d-flex justify-content-around align-items-center flex-column flex-lg-row">
                             <ArtDisplay 
                                 img={derpySealPrintProps} 
@@ -228,8 +218,27 @@ const IndexPage = ({data}) => {
                         </div>
                         
                     </div>
-                    <SocialLinks className="mb-5" />
-                    <h1 className="text-white mx-auto mb-5">
+                    <div id="sealAnimations" className="position-relative">
+                        <h1 className="text-center text-white h1">Seal Animations</h1>
+                        {/* <SpaceVideo /> */}
+                        <div className="d-flex justify-content-around flex-column flex-md-row w-100">
+                            {/* <div id="text" className="mt-2">
+                                <App />
+                                <EmailPrivacyPolicy />
+                            </div> */}
+                            <div className="w-50 d-flex justify-content-center align-items-center mx-auto mt-5 mb-lg-5">
+                                <Seal2Animation />
+                            </div>
+                            <div className="seal-animation-stage w-50 my-lg-5 d-flex justify-content-center align-items-center mx-auto">
+                                <div id="spinning-circle" className="col-9">
+                                    <div id="inner-circle" className="mx-auto d-flex justify-content-center">
+                                        <Seal1Animation />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <h1 className="text-white mx-auto my-5">
                         EGG!
                     </h1>
                     {/* <div id="cover">LOADING</div> */}

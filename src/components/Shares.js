@@ -9,21 +9,15 @@ import {
   faXTwitter,
 } from "@fortawesome/free-brands-svg-icons"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { createPortal } from "react-dom"
+import { faEnvelope } from "@fortawesome/free-solid-svg-icons"
 
 const SHARE_URL = "https://sealsounds.site"
 const SHARE_MESSAGE = `This website has sounds for Weddell seals, Harp Seals, and Grey Seals. They're pretty funny ${SHARE_URL}`
 
 const Shares = () => {
   const [shareLinks, setShareLinks] = useState([])
-  const [portalRoot, setPortalRoot] = useState(null)
 
   useEffect(() => {
-    const root = document.createElement("div")
-    root.id = "share-sidebar-root"
-    document.documentElement.appendChild(root)
-    setPortalRoot(root)
-
     const title = document.title || "Seal Sounds"
     const encodedUrl = encodeURIComponent(SHARE_URL)
     const encodedTitle = encodeURIComponent(title)
@@ -77,27 +71,18 @@ const Shares = () => {
       },
       {
         label: "Share by email",
-        glyph: "✉",
+        icon: faEnvelope,
         brandColor: "#ffffff",
         href: `mailto:?subject=${encodedTitle}&body=${message}`,
       },
     ])
-
-    return () => root.remove()
   }, [])
 
-  return portalRoot
-    ? createPortal(
-        <aside className="share-sidebar" aria-label="Share this page">
+  return (
+    <aside className="mt-3 share-sidebar" aria-label="Share this page">
           <p className="share-sidebar__heading">
             <span className="share-sidebar__heading-full">
-              Share the
-              <br />
-              joys of
-              <br />
-              seal
-              <br />
-              voices!
+              Share the joys of seal voices!
             </span>
             <span className="share-sidebar__heading-mobile" aria-label="Share">
               <svg
@@ -118,30 +103,30 @@ const Shares = () => {
               </svg>
             </span>
           </p>
-          {shareLinks.map(({ label, icon, glyph, href, brandColor, desktopOnly }) => (
-            <a
-              key={label}
-              className={`share-sidebar__link${desktopOnly ? " share-sidebar__link--desktop" : ""}`}
-              style={{ "--share-brand-color": brandColor }}
-              href={href}
-              aria-label={label}
-              title={label}
-              target={href.startsWith("http") ? "_blank" : undefined}
-              rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-            >
-              {icon ? (
-                <FontAwesomeIcon icon={icon} aria-hidden="true" />
-              ) : (
-                <span className="share-sidebar__text-icon" aria-hidden="true">
-                  {glyph}
-                </span>
-              )}
-            </a>
-          ))}
-        </aside>,
-        portalRoot
-      )
-    : null
+          <div className="share-sidebar__links">
+            {shareLinks.map(({ label, icon, glyph, href, brandColor, desktopOnly }) => (
+              <a
+                key={label}
+                className={`share-sidebar__link${desktopOnly ? " share-sidebar__link--desktop" : ""}`}
+                style={{ "--share-brand-color": brandColor }}
+                href={href}
+                aria-label={label}
+                title={label}
+                target={href.startsWith("http") ? "_blank" : undefined}
+                rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+              >
+                {icon ? (
+                  <FontAwesomeIcon icon={icon} aria-hidden="true" />
+                ) : (
+                  <span className="share-sidebar__text-icon" aria-hidden="true">
+                    {glyph}
+                  </span>
+                )}
+              </a>
+            ))}
+          </div>
+        </aside>
+  )
 }
 
 export default Shares
